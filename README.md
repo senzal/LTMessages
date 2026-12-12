@@ -46,7 +46,7 @@ That's it!
 - **Flexible chat targeting**: Send to squad, map, party, guild, whispers, and more
 - **Broadcast or chat**: one checkbox, with a line saying where messages will go
 - **Chat Action**: Auto-send (pastes and sends, then restores your clipboard) or Paste Only (clipboard)
-- **20+ chat channels**: /squad, /map, /party, /guild, /say, /team, and more
+- **18 chat commands**: /squad, /map, /party, /guild, /say, /team, and more
 
 ### 📋 Multiple Message Lists
 - **6 customizable lists**: Organize messages for different events
@@ -179,7 +179,7 @@ Stack,Stack on Tag
 ## FAQ
 
 **Q: Does it work with other chat channels besides squad?**
-A: Yes! Set **Chat Command** to any of 20+ options: /squad, /map, /party, /guild, /say, /team, whispers (/1-/5), guild channels (/g1-/g6), and more.
+A: Yes! Set **Chat Command** to any of 18 commands: /squad, /map, /party, /guild, /say, /team, whispers (/1-/5), guild channels (/g1-/g6), and more.
 
 **Q: Can I use this without being a Commander?**
 A: Yes! It works for anyone in a squad. Just enable LT Mode when you want to send messages.
