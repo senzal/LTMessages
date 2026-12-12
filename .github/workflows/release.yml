@@ -1,6 +1,9 @@
 name: Build Release
 
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
       release_type:
@@ -41,6 +44,9 @@ jobs:
       - name: Build Release
         run: dotnet build --configuration Release --no-restore
 
+      - name: Test
+        run: dotnet test tests/LTMessages.Tests --configuration Release
+
       - name: Upload artifact (always available for download)
         uses: actions/upload-artifact@v4
         with:
@@ -49,7 +55,7 @@ jobs:
           if-no-files-found: error
 
       - name: Create GitHub Release
-        if: inputs.release_type != 'test-build'
+        if: github.event_name == 'workflow_dispatch' && inputs.release_type != 'test-build'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.VERSION }}

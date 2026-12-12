@@ -6,6 +6,44 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.1.0] - 2026-12-12
+
+Requires Blish HUD 1.3.0 or newer.
+
+### Added
+- Reorder messages with Up and Down
+- Switch lists from the top of the popup, and open the editor from the bottom
+- Editor window with Messages, Settings and Help tabs, built on Blish HUD's standard window
+- Chat Open Delay setting
+- "Send as squad broadcast" checkbox (replaces the Chat Focus dropdown) with a line showing where messages will go
+- A `.bak` copy of each list is kept when it is saved
+
+### Changed
+- Messages are pasted into chat instead of typed key by key, so every character works on every keyboard layout. Your clipboard is restored afterwards.
+- List files live in the folder Blish HUD assigns to the module (existing files are used as before, or copied there)
+- The module settings page has real buttons and grouped settings
+- The popup stays hidden over loading screens and the world map
+- Right-clicking the corner icon no longer opens the editor, following Blish HUD's UI guidelines
+
+### Fixed
+- Deleted messages came back after a restart
+- The selected list was forgotten after a restart
+- A clipboard error in Paste Only mode could crash Blish HUD
+- Characters missing from the keyboard layout were silently dropped
+- Sending while already typing in chat submitted the half-written text
+- Disabling and re-enabling the module stacked event handlers
+
+### Removed
+- Typing Delay setting
+
+## [1.0.1]
+- Two-tab editor with an About panel and documentation and Ko-fi links
+
+## [0.9.1]
+- Unsaved changes warnings and a mode tooltip
+
+---
+
 ## [0.9.0] - 2026-01-31 (Major Feature Update)
 
 ### Added

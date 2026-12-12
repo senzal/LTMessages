@@ -1,4 +1,3 @@
-
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
@@ -8,17 +7,18 @@
 
   <ItemGroup>
     <!--contentFiles: removes the Content folder that pops up in the solution explorer -->
-    <PackageReference Include="BlishHUD" Version="1.2.0" ExcludeAssets="runtime;contentFiles;analyzers" />
+    <PackageReference Include="BlishHUD" Version="1.3.0" ExcludeAssets="runtime;contentFiles;analyzers" />
     <!--building the project fails otherwise, when BlishHud assets are excluded -->
     <PackageReference Include="System.ComponentModel.Composition" Version="6.0.0" />
+    <!-- Module.Version is a SemVer type. Blish HUD ships this library. -->
+    <PackageReference Include="SemanticVersioning" Version="1.2.2" ExcludeAssets="runtime" />
   </ItemGroup>
 
+  <!-- The test project lives inside this folder and builds on its own. -->
   <ItemGroup>
-    <Reference Include="Blish HUD">
-      <HintPath>C:\Users\steve\Documents\Blish.HUD.1.2.0\Blish HUD.exe</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="System.Windows.Forms" />
+    <Compile Remove="tests\**" />
+    <None Remove="tests\**" />
+    <EmbeddedResource Remove="tests\**" />
   </ItemGroup>
 
   <ItemGroup>
