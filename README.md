@@ -120,7 +120,7 @@ Use the **Settings** tab in the editor (popup, **Edit messages**), or open Blish
 ### Essential Settings
 - **LT Mode Enabled**: Turn on when you're LT/Commander (prevents accidental sends)
 - **Send as squad broadcast**: checked for a squad broadcast (commanders and lieutenants), unchecked for normal chat
-- **Chat Action**: Send (auto-type) or Paste Only (clipboard)
+- **Chat Action**: Send (one click) or Paste Only (copy, then Ctrl+V)
 - **Chat Command**: Choose which channel to send to (Default, /squad, /map, /party, /guild, etc.)
 - **Show Corner Icon**: Display the [LT] icon in Blish menu
 
