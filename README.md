@@ -4,8 +4,8 @@
 
 Allows LTs and Commanders to send preset squad broadcast messages. Helping squads and LTs literally get the message out!
 
-[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/senzal/LTMessages/releases)
-[![Blish HUD](https://img.shields.io/badge/Blish%20HUD-1.2.0%2B-orange.svg)](https://blishhud.com/)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/senzal/LTMessages/releases)
+[![Blish HUD](https://img.shields.io/badge/Blish%20HUD-1.3.0%2B-orange.svg)](https://blishhud.com/)
 [![Ko-fi](https://img.shields.io/badge/Support_on-Ko--fi-FF5E5B?style=flat&logo=ko-fi&logoColor=white)](https://ko-fi.com/senzall)
 
 ---
@@ -18,14 +18,14 @@ As a Lieutenant or Commander in Guild Wars 2, you often need to send the same me
 - "Take the Waypoint"
 - "Don't stand in the red circles"
 
-This module lets you send these messages with a single click, either automatically typed into squad chat or copied to your clipboard.
+This module lets you send these messages with a single click, either automatically sent to squad chat or copied to your clipboard.
 
 ---
 
 ## Quick Start
 
 ### Installation
-1. Download `bh.lt.messages_1.0.1.bhm` from [Releases](https://github.com/senzal/LTMessages/releases)
+1. Download `bh.lt.messages_1.1.0.bhm` from [Releases](https://github.com/senzal/LTMessages/releases)
 2. Place it in: `Documents\Guild Wars 2\addons\blishhud\modules\`
 3. Restart Blish HUD
 4. Enable the module
@@ -44,8 +44,8 @@ That's it!
 ### 📨 Message Sending
 - **Click to send**: One click sends your message to any chat channel
 - **Flexible chat targeting**: Send to squad, map, party, guild, whispers, and more
-- **Chat Focus**: Choose Shift+Enter (squad) or Enter (last used chat)
-- **Chat Action**: Auto-send (types message) or Paste Only (clipboard)
+- **Broadcast or chat**: one checkbox, with a line saying where messages will go
+- **Chat Action**: Auto-send (pastes and sends, then restores your clipboard) or Paste Only (clipboard)
 - **20+ chat channels**: /squad, /map, /party, /guild, /say, /team, and more
 
 ### 📋 Multiple Message Lists
@@ -54,8 +54,8 @@ That's it!
 - **Quick switching**: Dropdown selector in editor to switch between lists
 
 ### ✏️ Message Editor
-- **Right-click the [LT] icon** to open the editor
-- Add, edit, or delete messages without leaving the game
+- Click **Edit messages** at the bottom of the popup to open the editor
+- Add, edit, reorder, or delete messages without leaving the game
 - Rename your message lists with custom names
 - Changes save automatically
 - **Built-in Help button** for quick reference
@@ -69,7 +69,7 @@ That's it!
 
 ### 🎨 Easy to Use
 - Clean popup menu at your cursor
-- Customizable typing delay (5-150ms)
+- Switch lists straight from the popup
 - X button to close
 - Optional keyboard shortcuts if you want them
 
@@ -88,11 +88,10 @@ That's it!
 4. Close the popup by clicking X, pressing ESC, or clicking outside
 
 ### Editing Messages
-1. **Right-click the [LT] icon** in the corner
-2. The message editor opens
-3. Click **Edit** to change a message, **Delete** to remove one, or **Add New Message** to create one
-4. Click **Save to File** when done
-5. Click **Help** for detailed instructions and configuration examples
+1. **Left-click the [LT] icon**, then click **Edit messages**
+2. Use **Add message**, **Edit**, **Delete**, **Up** and **Down**
+3. Changes are saved as you make them
+4. The **Help and About** tab explains every setting
 
 ### Default Messages Included
 The module comes with 30 comprehensive messages organized in logical commander flow:
@@ -116,11 +115,11 @@ The module comes with 30 comprehensive messages organized in logical commander f
 
 ## Settings
 
-Open Blish HUD settings → LT Messages module
+Use the **Settings** tab in the editor (popup, **Edit messages**), or open Blish HUD settings → LT Messages module
 
 ### Essential Settings
 - **LT Mode Enabled**: Turn on when you're LT/Commander (prevents accidental sends)
-- **Chat Focus**: Shift+Enter (squad chat) or Enter (last used chat)
+- **Send as squad broadcast**: checked for a squad broadcast (commanders and lieutenants), unchecked for normal chat
 - **Chat Action**: Send (auto-type) or Paste Only (clipboard)
 - **Chat Command**: Choose which channel to send to (Default, /squad, /map, /party, /guild, etc.)
 - **Show Corner Icon**: Display the [LT] icon in Blish menu
@@ -129,8 +128,7 @@ Open Blish HUD settings → LT Messages module
 - **Popup Keybind**: Set a hotkey to open the message popup (optional)
 - **Toggle LT Mode Keybind**: Hotkey to toggle LT Mode on/off (optional)
 - **Open Editor Keybind**: Hotkey to open the message editor (optional)
-- **Typing Delay (ms)**: Adjust typing speed - 16 options from 5-150ms (default: 40ms)
-- **Show Help**: Toggle to open the in-game help dialog
+- **Chat Open Delay (ms)**: How long to wait for the chat box (50-500, default 150)
 
 ---
 
@@ -143,7 +141,7 @@ You can also edit messages with a text editor:
    - `messages.txt` (List 0 - "Default")
    - `messages_1.txt` through `messages_5.txt` (Lists 1-5)
 3. Open in Notepad or any text editor
-4. Edit and save (changes load automatically)
+4. Edit and save (changes load automatically). The previous version is kept as a `.bak` file.
 
 **Format:**
 ```
@@ -151,7 +149,7 @@ Title,Message
 Moving,Tag is moving
 Stack,Stack on Tag
 ```
-- Title: Max 16 characters (shown in the popup)
+- Title: Max 16 characters (shown in the popup), no commas
 - Message: Max 199 characters (GW2 chat limit)
 - Lines starting with # are comments
 
@@ -162,7 +160,9 @@ Stack,Stack on Tag
 ### Messages aren't sending
 - Make sure **LT Mode** is enabled in settings
 - Set **Chat Action** to "Send" (or use "Paste Only" and manually paste)
-- Try increasing **Typing Delay** in settings
+- Try increasing **Chat Open Delay** in settings
+- **Send as squad broadcast** only works for commanders and lieutenants. Untick it otherwise
+- Close any text box you are typing in; the module will not send over it
 - Check that **Chat Command** is set correctly for your target channel
 
 ### Popup isn't showing
@@ -170,7 +170,7 @@ Stack,Stack on Tag
 - Or set a **Popup Keybind** in settings
 
 ### Module not loading
-- Check you have **Blish HUD 1.2.0 or newer**
+- Check you have **Blish HUD 1.3.0 or newer**
 - Make sure the `.bhm` file is in `Documents\Guild Wars 2\addons\blishhud\modules\`
 - Check Blish HUD logs: `Documents\Guild Wars 2\addons\blishhud\logs\`
 
@@ -185,7 +185,7 @@ A: Yes! Set **Chat Command** to any of 20+ options: /squad, /map, /party, /guild
 A: Yes! It works for anyone in a squad. Just enable LT Mode when you want to send messages.
 
 **Q: Will this get me banned?**
-A: No. This module uses the same keyboard input as if you typed messages manually. It's a quality-of-life tool.
+A: Each click sends exactly one chat message and nothing else. No action can guarantee how ArenaNet applies its rules, so see their third-party program policy if you are unsure.
 
 **Q: Can I organize messages for different events?**
 A: Yes! Use the 6 customizable message lists. Rename them to "WvW", "Metas", "HP Trains", etc. and switch between them in the editor.
@@ -212,6 +212,12 @@ Pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for full version history.
+
+**v1.1.0**
+- Updated for Blish HUD 1.3
+- Messages are pasted, so every character works
+- New editor window, message reordering, list switching from the popup
+- Fixes: deleted messages returning, selected list forgotten, possible crash in Paste Only mode
 
 **v1.0.1**
 - Two-tab editor: 📝 Editor + ℹ️ About panel with links

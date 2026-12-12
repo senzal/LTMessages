@@ -7,7 +7,7 @@ namespace LTMessages
     /// </summary>
     public class MessageEntry
     {
-        private const int MaxTitleLength = 16;
+        public const int MaxTitleLength = 16;
 
         private string _title;
         private string _message;

@@ -36,7 +36,7 @@ Thank you for your interest in contributing to LT Messages! This document provid
 ### Prerequisites
 - .NET Framework 4.8 SDK
 - Visual Studio 2019+ or VS Code with C# extension
-- Blish HUD 1.2.0+
+- Blish HUD 1.3.0+
 - Guild Wars 2
 
 ### Getting Started
@@ -45,7 +45,17 @@ git clone https://github.com/senzal/LTMessages.git
 cd LTMessages
 dotnet restore
 dotnet build
+dotnet test
 ```
+
+### Layout
+- `LTMessagesModule.cs`: lifecycle and settings
+- `Data/`: list files (no Blish HUD dependency)
+- `Chat/`: sending (`Gw2ChatIO` is the only part that touches the game)
+- `UI/`: popup, editor window, settings panel
+- `tests/`: unit tests for `Data/` and `Chat/`
+
+The enums in `Chat/ChatOptions.cs` must keep their names: saved settings refer to them.
 
 ### Development Workflow
 1. Make changes to the code
@@ -86,7 +96,7 @@ Update version in:
 - [ ] Module loads without errors
 - [ ] Popup shows correctly
 - [ ] Messages send to squad chat
-- [ ] Both chat methods work (Shift+Enter and Shift+/)
+- [ ] Both chat focus options work (Shift+Enter and Enter)
 - [ ] In-game editor functions properly
 - [ ] LT Mode toggle works
 - [ ] Settings save and load correctly
@@ -98,7 +108,7 @@ Update version in:
 2. **Message editing**: Add/edit/delete via editor, verify save
 3. **External editing**: Edit messages.txt externally, verify reload
 4. **LT Mode**: Test with enabled and disabled
-5. **Chat methods**: Test both Shift+Enter and Shift+/
+5. **Chat methods**: Test both Shift+Enter and Enter
 6. **Edge cases**: Empty messages, max length, special characters
 
 ## Documentation
